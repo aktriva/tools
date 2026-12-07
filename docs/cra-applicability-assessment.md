@@ -7,9 +7,8 @@ Live at <https://aktriva.com/tools/cra-applicability-assessment>.
 A branching questionnaire, adapted from EU Cyber Resilience Act (CRA) Article
 2 and Article 3, that tells you whether a single product falls within CRA
 scope and, if so, which conformity tier applies — followed by a Part 2
-conformity self-assessment checklist for in-scope products. It's hosted on
-the main site rather than `app.aktriva.com`, and — unlike the CVSS/VEX tools
-— makes no outbound calls of any kind: no NVD, no KEV, no AI. Screen one
+conformity self-assessment checklist for in-scope products. It makes no
+outbound calls of any kind; everything runs in your browser. Screen one
 product at a time; run the assessment again separately for every accessory
 or companion product.
 

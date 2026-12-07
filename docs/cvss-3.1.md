@@ -1,4 +1,4 @@
-[← Back to README](../README.md) · See also: [Common behavior](common-behavior.md) · [Disclaimer](../README.md#disclaimer)
+[← Back to README](../README.md) · See also: [Disclaimer](../README.md#disclaimer)
 
 ## CVSS 3.1 Vulnerability Scoring
 
@@ -71,6 +71,30 @@ hover) · Vector · Score · Severity badge · PIPS · Remove.
 - **Export CSV** downloads `cvss-findings-YYYY-MM-DD.csv` with every metric in
   its own column plus the vector string and PIPS flags. Values that could be
   read as spreadsheet formulas are escaped to defend against CSV injection.
+
+### Scoring
+
+- **Severity bands** (standard CVSS): `0.0` None · `< 4.0` Low · `< 7.0`
+  Medium · `< 9.0` High · otherwise Critical. Base scores use the CVSS
+  round‑up (nearest 0.1, rounding up).
+
+### Privacy and network requests
+
+- **No account, no database.** Nothing you enter is written to a server or
+  shared with anyone. Findings are kept in the browser **session** only and
+  are cleared when the session ends.
+- **No background calls.** Nothing is sent anywhere on page load or in the
+  background. There are two external calls, both triggered by clicking
+  **Look up in NVD**:
+  - **NVD lookup** — sends the CVE ID to the
+    [NVD REST API](https://services.nvd.nist.gov/) to pull a description and
+    CVSS metrics, only when you click **Look up in NVD**.
+  - **CISA KEV check** — checks the CVE against a 12‑hour‑cached copy of
+    CISA's Known Exploited Vulnerabilities catalog, as part of the same
+    lookup. No lookup, no KEV check.
+- **Light/dark theme.** The header toggle remembers your choice; with no
+  choice saved the page follows your operating system setting.
+- **Requirements.** A modern browser with JavaScript enabled.
 
 ### Troubleshooting
 

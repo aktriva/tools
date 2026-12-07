@@ -1,13 +1,13 @@
-[← Back to README](../README.md) · See also: [Common behavior](common-behavior.md) · [Disclaimer](../README.md#disclaimer)
+[← Back to README](../README.md) · See also: [Disclaimer](../README.md#disclaimer)
 
 ## VEX Generator
 
 Live at <https://app.aktriva.com/vex/>.
 
 Produce a standards‑compliant **VEX** (Vulnerability Exploitability eXchange)
-document in **CycloneDX 1.6** format through a five‑step wizard. Unlike the CVSS
-tools there is no findings table — each pass through the wizard produces one
-document, and all state lives in browser memory until you download it.
+document in **CycloneDX 1.6** format through a five‑step wizard. Each pass
+through the wizard produces one document, and all state lives in browser
+memory until you download it.
 
 ### Step 1 — Vulnerability Information
 
@@ -15,8 +15,10 @@ document, and all state lives in browser memory until you download it.
   CVSS Vector, Published Date, and the **Affected Component** (name and version)
   from NVD's data. Shows the **CISA KEV** badge. Everything stays editable
   afterward.
-- **CVSS Score** → **Severity** is derived automatically (same bands as the
-  CVSS tools) and shown as a badge; there is no separate severity input.
+- **CVSS Score** → **Severity** is derived automatically using the standard
+  CVSS bands (`0.0` None · `< 4.0` Low · `< 7.0` Medium · `< 9.0` High ·
+  otherwise Critical) and shown as a badge; there is no separate severity
+  input.
 - **Affected Component** — the specific vulnerable dependency named by the CVE
   (usually a library): name, version, and CycloneDX component **type** (one of
   application, framework, library, container, platform, operating‑system,
@@ -57,6 +59,24 @@ Internal status → CycloneDX `analysis.state`: Not Affected → `not_affected`,
 Affected → `exploitable`, Fixed → `resolved`, Under Investigation → `in_triage`.
 Justifications map to CycloneDX's nine‑value `analysis.justification` enum on a
 best‑effort basis (the vocabularies aren't 1:1).
+
+### Privacy and network requests
+
+- **No account, no database.** Nothing you enter is written to a server or
+  shared with anyone. Everything is kept in **browser memory** until you
+  download it; reloading the page discards it.
+- **No background calls.** Nothing is sent anywhere on page load or in the
+  background. There are two external calls, both triggered by clicking
+  **Look up in NVD**:
+  - **NVD lookup** — sends the CVE ID to the
+    [NVD REST API](https://services.nvd.nist.gov/) to pull a description and
+    CVSS metrics, only when you click **Look up in NVD**.
+  - **CISA KEV check** — checks the CVE against a 12‑hour‑cached copy of
+    CISA's Known Exploited Vulnerabilities catalog, as part of the same
+    lookup. No lookup, no KEV check.
+- **Light/dark theme.** The header toggle remembers your choice; with no
+  choice saved the page follows your operating system setting.
+- **Requirements.** A modern browser with JavaScript enabled.
 
 ### Troubleshooting
 

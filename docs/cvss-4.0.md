@@ -1,12 +1,13 @@
-[← Back to README](../README.md) · See also: [Common behavior](common-behavior.md) · [Disclaimer](../README.md#disclaimer)
+[← Back to README](../README.md) · See also: [Disclaimer](../README.md#disclaimer)
 
 ## CVSS 4.0 Vulnerability Scoring
 
 Live at <https://app.aktriva.com/cvss4/>.
 
-The same workflow as the 3.1 tool, updated for the CVSS v4.0 metric set, plus
-two ways to bootstrap a score when you don't have full v4.0 inputs. It keeps its
-own findings table, separate from the 3.1 tool.
+Score medical device vulnerability findings with CVSS v4.0 base metrics and
+build an exportable findings table. Two extra options help you bootstrap a
+score when you don't have full v4.0 inputs: converting an existing CVSS 3.1
+vector, or an AI‑assisted draft.
 
 ### Modes
 
@@ -61,17 +62,48 @@ v4.0** metrics, the eleven dropdowns. NVD's v4.0 coverage is still limited:
   the 3.1 vector is filled so you can click **Estimate CVSS 4.0**.
 - If NVD has no CVSS data at all, the description is still filled and you answer
   the questions manually.
-- The **CISA KEV** badge behaves exactly as in the 3.1 tool.
+- Shows a **CISA KEV** badge: listed (with date added), not listed, or hidden
+  if the KEV check itself was unavailable (it never blocks the NVD lookup).
 
 ### Findings table & export
 
 Columns: Vulnerability ID · CVE ID · Description · Vector (with an *Estimated*
-or *AI‑Estimated* pill when applicable) · Score · Severity · Remove. There is no
-PIPS column.
+or *AI‑Estimated* pill when applicable) · Score · Severity · Remove.
+
+- **Clear All** empties the table.
 
 **Export CSV** downloads `cvss4-findings-YYYY-MM-DD.csv` with all eleven metrics
 as columns, the vector string, and an **Estimation Source** column (`No` /
-`CVSS 3.1` / `AI`). Same CSV‑injection escaping as the 3.1 tool.
+`CVSS 3.1` / `AI`). Values that could be read as spreadsheet formulas are
+escaped to defend against CSV injection.
+
+### Scoring
+
+- **Severity bands** (standard CVSS): `0.0` None · `< 4.0` Low · `< 7.0`
+  Medium · `< 9.0` High · otherwise Critical. Base scores use the CVSS
+  round‑up (nearest 0.1, rounding up).
+
+### Privacy and network requests
+
+- **No account, no database.** Nothing you enter is written to a server or
+  shared with anyone. Findings are kept in the browser **session** only and
+  are cleared when the session ends.
+- **No background calls.** Nothing is sent anywhere on page load or in the
+  background. There are three external calls, each triggered by an explicit
+  action:
+  - **NVD lookup** — sends the CVE ID to the
+    [NVD REST API](https://services.nvd.nist.gov/) to pull a description and
+    CVSS metrics, only when you click **Look up in NVD** (the automatic re‑run after following the
+    "switch to Guided Rubric" link counts as the same action).
+  - **CISA KEV check** — checks the CVE against a 12‑hour‑cached copy of
+    CISA's Known Exploited Vulnerabilities catalog, as part of the same
+    lookup. No lookup, no KEV check.
+  - **AI estimate** (Guided Rubric only) — sends the description, CVE, vector
+    and any reference URL you provide to Anthropic's API, only when you click
+    **Estimate via AI**.
+- **Light/dark theme.** The header toggle remembers your choice; with no
+  choice saved the page follows your operating system setting.
+- **Requirements.** A modern browser with JavaScript enabled.
 
 ### Troubleshooting
 
@@ -86,7 +118,6 @@ as columns, the vector string, and an **Estimation Source** column (`No` /
 
 ### Attribution
 
-- **CVSS** is owned by [FIRST.Org, Inc.](https://www.first.org/cvss/)
-- The **"Rubric for Applying CVSS to Medical Devices"** is © 2019 The MITRE
-  Corporation, developed under contract to the FDA. The guided‑rubric mode is an
-  independent implementation, not produced, reviewed, or endorsed by MITRE.
+- **CVSS** is owned by [FIRST.Org, Inc.](https://www.first.org/cvss/) The
+  Guided Rubric questions are transcribed from FIRST.org's
+  [CVSS v4.0 User Guide](https://www.first.org/cvss/v4-0/cvss-v40-user-guide.pdf).
