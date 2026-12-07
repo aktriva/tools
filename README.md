@@ -36,8 +36,8 @@ information, or PHI into a public issue. Everything you enter into the tools
 stays in your browser, so the maintainers never see it — a GitHub issue is
 public. Use a minimal, non‑sensitive example instead.
 
-For anything security‑sensitive about the tools themselves, contact us through
-<https://aktriva.com/contact/> rather than opening a public issue.
+To report a security vulnerability in the tools themselves, follow the
+[security policy](SECURITY.md) rather than opening a public issue.
 
 ---
 
