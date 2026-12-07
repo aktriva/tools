@@ -1,18 +1,28 @@
 # Security Policy
 
-We take the security of the Aktriva tools seriously, and we welcome reports
-from researchers and users who find a vulnerability in them.
+We take the security of the Aktriva website and tools seriously, and we
+welcome reports from researchers and users who find a vulnerability in them.
 
 ## Scope
 
-This policy covers the tools listed in the [README](README.md), as hosted at:
+This policy covers:
 
-- <https://app.aktriva.com/cvss/>, <https://app.aktriva.com/cvss4/> and
-  <https://app.aktriva.com/vex/>
-- <https://aktriva.com/tools/sbom-vulnerability-assessment> and
+- The Aktriva website, <https://aktriva.com>, including the newsletter
+  sign-up and the contact page
+- The tools listed in the [README](README.md), hosted at
+  <https://app.aktriva.com/cvss/>, <https://app.aktriva.com/cvss4/>,
+  <https://app.aktriva.com/vex/>,
+  <https://aktriva.com/tools/sbom-vulnerability-assessment> and
   <https://aktriva.com/tools/cra-applicability-assessment>
 
-Examples of issues we want to hear about:
+Examples of issues we want to hear about on the website:
+
+- Cross-site scripting or open redirects
+- A way to subscribe someone else to the newsletter, or to read or change
+  subscriber data
+- Exposed files, configuration or credentials
+
+And in the tools:
 
 - Cross-site scripting, HTML or script injection, including through uploaded
   files such as SBOMs
@@ -27,8 +37,10 @@ Examples of issues we want to hear about:
 
 ### Out of scope
 
-- The third-party services the tools call: NVD, OSV.dev, the CISA KEV catalog
-  and Anthropic's API. Report problems with those to their operators.
+- Third-party services the website and tools use, such as NVD, OSV.dev, the
+  CISA KEV catalog, Anthropic's API, Calendly, Google Analytics, Resend and
+  Cloudflare. Report problems with those to their operators. A flaw in how
+  we have configured or integrated one of them is in scope.
 - Incorrect scores, CVE matches or assessment results that are not caused by
   a security flaw. Report these as a normal
   [issue](https://github.com/aktriva/tools/issues).
@@ -36,13 +48,14 @@ Examples of issues we want to hear about:
   traffic, social engineering, and physical attacks
 - Missing security headers or other best-practice findings with no
   demonstrated impact
-- The rest of aktriva.com outside `/tools/`
+- Content or marketing pages with no security impact, such as typos or broken
+  links. Use the [contact page](https://aktriva.com/contact/) for those.
 
 ## Supported versions
 
-The tools are hosted services, and only the currently deployed version is
-supported. Fixes are deployed to the live site; there are no versions for you
-to upgrade.
+The website and tools are hosted services, and only the currently deployed
+version is supported. Fixes are deployed to the live site; there are no
+versions for you to upgrade.
 
 ## Reporting a vulnerability
 
@@ -51,7 +64,7 @@ discussions or pull requests.**
 
 Email **info@aktriva.com** with "Security" in the subject line. Please include:
 
-- The tool and page URL affected
+- The page URL, and the tool if one is affected
 - A description of the issue and its impact
 - Steps to reproduce, or a proof of concept
 - The browser and operating system you used, if relevant
