@@ -11,7 +11,8 @@ This policy covers:
   sign-up and the contact page
 - The tools listed in the [README](README.md), hosted at
   <https://app.aktriva.com/cvss/>, <https://app.aktriva.com/cvss4/>,
-  <https://app.aktriva.com/vex/>, <https://aktriva.com/tools/vex>,
+  <https://aktriva.com/tools/cvss4>, <https://app.aktriva.com/vex/>,
+  <https://aktriva.com/tools/vex>,
   <https://aktriva.com/tools/sbom-vulnerability-assessment> and
   <https://aktriva.com/tools/cra-applicability-assessment>
 
