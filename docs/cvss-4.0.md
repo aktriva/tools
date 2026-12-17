@@ -8,9 +8,6 @@ Live at <https://aktriva.com/tools/cvss4>. It replaces the earlier version at
 Score medical device vulnerability findings with CVSS v4.0 base metrics and
 build a findings table you can export. Everything runs in your browser.
 
-The AI-assisted estimate from the earlier version is not available on the new
-page yet.
-
 ### Modes
 
 **Direct Entry** — pick a value for each of the eleven base metrics, per the
